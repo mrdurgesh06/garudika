@@ -10,14 +10,20 @@ class GarudikaLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double fontSize = size == 'small' ? 18 : size == 'large' ? 32 : 24;
-    final double iconSize = size == 'small' ? 28 : size == 'large' ? 52 : 38;
+    final double logoHeight = size == 'small' ? 28 : size == 'large' ? 52 : 38;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          width: iconSize, height: iconSize,
-          child: CustomPaint(painter: _MiniGarudaPainter()),
+        Image.asset(
+          'assets/images/logo/garudika.png',
+          height: logoHeight,
+          fit: BoxFit.contain,
+          errorBuilder: (ctx, err, stack) => SizedBox(
+            width: logoHeight,
+            height: logoHeight,
+            child: CustomPaint(painter: _MiniGarudaPainter()),
+          ),
         ),
         const SizedBox(width: 8),
         Text(
@@ -39,11 +45,9 @@ class _MiniGarudaPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final cx = size.width / 2;
     final cy = size.height / 2;
-
     final sagePaint = Paint()..color = AppColors.sageGreen;
     final goldPaint = Paint()..color = AppColors.lightGold;
 
-    // Left wing
     final leftWing = Path()
       ..moveTo(cx, cy)
       ..lineTo(cx - size.width * 0.45, cy - size.height * 0.25)
@@ -52,7 +56,6 @@ class _MiniGarudaPainter extends CustomPainter {
       ..close();
     canvas.drawPath(leftWing, sagePaint);
 
-    // Right wing
     final rightWing = Path()
       ..moveTo(cx, cy)
       ..lineTo(cx + size.width * 0.45, cy - size.height * 0.25)
@@ -61,7 +64,6 @@ class _MiniGarudaPainter extends CustomPainter {
       ..close();
     canvas.drawPath(rightWing, sagePaint);
 
-    // Gold outline
     final outline = Paint()
       ..color = AppColors.gold
       ..style = PaintingStyle.stroke
@@ -69,7 +71,6 @@ class _MiniGarudaPainter extends CustomPainter {
     canvas.drawPath(leftWing, outline);
     canvas.drawPath(rightWing, outline);
 
-    // Center V / body
     final body = Path()
       ..moveTo(cx, cy - size.height * 0.15)
       ..lineTo(cx - size.width * 0.1, cy + size.height * 0.1)

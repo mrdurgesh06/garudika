@@ -22,4 +22,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/placeholder.png
+    - assets/images/
+    - assets/images/logo/
+    - assets/images/banners/
+    - assets/images/occasions/
+    - assets/images/products/
